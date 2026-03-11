@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tu Hora Vale — Finanzers</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow+Condensed:wght@300;400;600;700&family=Barlow:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+  --o: #FF6600;
+  --o2: #ff8533;
+  --k: #000;
+  --w: #fff;
+  --g1: #000;
+  --g2: #000;
+  --g3: #000;
+  --g4: #111;
+  --dim: #555;
+  --green: #39ff14;
+  --yellow: #ffe600;
+  --red: #ff1a1a;
+}
+
+html { scroll-behavior: smooth; background: #000000; }
+
+body {
+  background: var(--k);
+  color: var(--w);
+  font-family: 'Barlow', sans-serif;
+  overflow-x: hidden;
+  cursor: crosshair;
+}
+
+/* ── TICKER TAPE ── */
+.ticker {
+  background: var(--o);
+  color: var(--k);
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  padding: 8px 0;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.ticker-inner {
+  display: inline-block;
+  animation: ticker 25s linear infinite;
+}
+@keyframes ticker {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* ── HERO ── */
+.hero {
+  background: #000000;
+  min-height: 100vh;
+  display: grid;
+  grid-template-rows: 1fr auto;
+  padding: 60px 40px 40px;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent, transparent 79px, rgba(255,255,255,0.02) 80px),
+    repeating-linear-gradient(90deg, transparent, transparent 79px, rgba(255,255,255,0.02) 80px);
+  pointer-events: none;
+}
+
+.hero-bg-text {
+  position: absolute;
+  bottom: -20px;
+  left: -10px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(120px, 25vw, 280px);
+  color: rgba(255,102,0,0.04);
+  line-height: 1;
+  user-select: none;
+  pointer-events: none;
+  white-space: nowrap;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 1000px;
+}
+
+.brand-line {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 40px;
+}
+
+.brand-name {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 4px;
+  color: var(--o);
+}
+
+.brand-sep { width: 40px; height: 1px; background: var(--dim); }
+
+.brand-tool {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+h1 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(4rem, 13vw, 10rem);
+  line-height: 0.88;
+  letter-spacing: -1px;
+  margin-bottom: 24px;
+}
+
+h1 .line-orange { color: var(--o); display: block; }
+h1 .line-stroke {
+  -webkit-text-stroke: 1px rgba(255,255,255,0.3);
+  color: transparent;
+  display: block;
+}
+
+.hero-copy {
+  max-width: 480px;
+  font-size: 15px;
+  font-weight: 300;
+  color: #aaa;
+  line-height: 1.8;
+  margin-bottom: 48px;
+}
+
+.hero-copy strong { color: var(--w); font-weight: 400; }
+
+/* ── FORM ── */
+.form-wrap {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr) auto;
+  gap: 2px;
+  background: var(--g4);
+  padding: 2px;
+}
+
+@media (max-width: 780px) {
+  .form-wrap { grid-template-columns: 1fr 1fr; }
+  .cta-btn { grid-column: 1 / -1; }
+}
+
+.field-block {
+  background: var(--g1);
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  transition: background 0.2s;
+}
+.field-block:focus-within { background: var(--g2); }
+
+.field-block label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.field-block input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--w);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 1px;
+  width: 100%;
+}
+.field-block input::placeholder { color: var(--g4); }
+
+.cta-btn {
+  background: var(--o);
+  border: none;
+  color: var(--k);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 3px;
+  padding: 0 36px;
+  cursor: crosshair;
+  transition: background 0.15s, transform 0.1s;
+  white-space: nowrap;
+}
+.cta-btn:hover { background: var(--o2); }
+.cta-btn:active { transform: scale(0.98); }
+
+/* ── RESULT SECTION ── */
+#result-section {
+  display: none;
+  background: #000000;
+  position: relative;
+  overflow: hidden;
+}
+#result-section.show { display: block; }
+
+/* BIG NUMBER */
+.big-reveal {
+  padding: 80px 40px 0;
+  position: relative;
+  text-align: center;
+  overflow: hidden;
+}
+
+.big-reveal-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 6px;
+  text-transform: uppercase;
+  color: var(--o);
+  margin-bottom: 8px;
+}
+
+.big-number {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(5rem, 20vw, 16rem);
+  line-height: 0.85;
+  color: var(--w);
+  position: relative;
+  z-index: 2;
+  animation: countUp 0.8s cubic-bezier(0.16,1,0.3,1) both;
+}
+
+.big-number .currency { color: var(--o); }
+.big-number .unit {
+  font-size: 0.25em;
+  color: var(--dim);
+  display: block;
+  letter-spacing: 4px;
+  margin-top: -10px;
+}
+
+@keyframes countUp {
+  from { opacity: 0; transform: translateY(40px) scale(0.95); }
+  to { opacity: 1; transform: none; }
+}
+
+.bg-number {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(8rem, 35vw, 28rem);
+  color: rgba(255,102,0,0.04);
+  user-select: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* STATS ROW */
+.stats-row {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  background: var(--g4);
+  margin: 2px;
+}
+
+@media (max-width: 700px) { .stats-row { grid-template-columns: 1fr 1fr; } }
+
+.stat-cell {
+  background: var(--g1);
+  padding: 28px 24px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.5s ease both;
+}
+
+.stat-cell:nth-child(1) { animation-delay: 0.1s; }
+.stat-cell:nth-child(2) { animation-delay: 0.2s; }
+.stat-cell:nth-child(3) { animation-delay: 0.3s; }
+.stat-cell:nth-child(4) { animation-delay: 0.4s; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: none; }
+}
+
+.stat-cell::after {
+  content: '';
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  height: 2px;
+  background: var(--o);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s cubic-bezier(0.16,1,0.3,1);
+}
+.stat-cell:hover::after { transform: scaleX(1); }
+
+.stat-label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 10px;
+}
+
+.stat-value {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 36px;
+  line-height: 1;
+  color: var(--w);
+}
+
+.stat-value .unit-small {
+  font-size: 14px;
+  color: var(--dim);
+  margin-left: 4px;
+}
+
+/* INSIGHT */
+.insight-strip {
+  margin: 2px;
+  background: var(--o);
+  padding: 28px 40px;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 28px;
+  align-items: center;
+  animation: fadeUp 0.5s 0.5s ease both;
+}
+
+@media (max-width: 600px) { .insight-strip { grid-template-columns: 1fr; } }
+
+.insight-icon {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 60px;
+  color: rgba(0,0,0,0.2);
+  line-height: 1;
+}
+
+.insight-text {
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--k);
+  font-weight: 400;
+}
+.insight-text strong { font-weight: 700; }
+
+/* PURCHASES */
+.purchases-wrap {
+  margin: 2px;
+  background: var(--g1);
+  animation: fadeUp 0.5s 0.6s ease both;
+}
+
+.purchases-header {
+  padding: 28px 32px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  border-bottom: 1px solid var(--g4);
+}
+
+.purchases-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 28px;
+  letter-spacing: 2px;
+}
+
+.purchases-sub {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.purchase-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 2px;
+  background: var(--g4);
+  padding: 2px;
+}
+
+.purchase-card {
+  background: var(--g1);
+  padding: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: background 0.2s;
+  cursor: default;
+}
+.purchase-card:hover { background: var(--g2); }
+
+.purchase-card-name {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin-bottom: 12px;
+}
+
+.purchase-card-euros {
+  font-size: 13px;
+  color: var(--g4);
+  font-weight: 300;
+  margin-bottom: 6px;
+}
+
+.purchase-card-hours {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.purchase-card-unit {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+}
+
+.h-green { color: var(--green); }
+.h-yellow { color: var(--yellow); }
+.h-orange { color: var(--o); }
+.h-red { color: var(--red); }
+
+.purchase-card-bar {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  width: 3px;
+}
+
+/* CUSTOM */
+.custom-section {
+  margin: 2px;
+  background: var(--g2);
+  padding: 32px;
+  animation: fadeUp 0.5s 0.7s ease both;
+}
+
+.custom-title {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 22px;
+  letter-spacing: 2px;
+  color: var(--dim);
+  margin-bottom: 16px;
+}
+
+.custom-row {
+  display: flex;
+  gap: 2px;
+  background: var(--g4);
+  padding: 2px;
+}
+
+@media (max-width: 560px) { .custom-row { flex-direction: column; } }
+
+.custom-field {
+  background: var(--g1);
+  padding: 14px 20px;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.custom-field label {
+  font-family: 'Barlow Condensed', sans-serif;
+  font-size: 9px;
+  letter-spacing: 3px;
+  text-transform: uppercase;
+  color: var(--dim);
+}
+
+.custom-field input {
+  background: transparent;
+  border: none;
+  outline: none;
+  color: var(--w);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  width: 100%;
+}
+.custom-field input::placeholder { color: var(--g4); }
+
+.custom-add-btn {
+  background: var(--g3);
+  border: none;
+  color: var(--o);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 3px;
+  padding: 0 32px;
+  cursor: crosshair;
+  transition: background 0.15s;
+  white-space: nowrap;
+}
+.custom-add-btn:hover { background: var(--o); color: var(--k); }
+
+/* SHARE */
+.share-section {
+  margin: 2px;
+  background: var(--k);
+  border: 1px solid var(--g3);
+  padding: 40px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 32px;
+  align-items: center;
+  animation: fadeUp 0.5s 0.8s ease both;
+}
+
+@media (max-width: 600px) { .share-section { grid-template-columns: 1fr; } }
+
+.share-left h3 {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 32px;
+  letter-spacing: 2px;
+  margin-bottom: 8px;
+}
+
+.share-left p {
+  font-size: 13px;
+  color: var(--dim);
+  font-weight: 300;
+  line-height: 1.6;
+}
+
+.share-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.share-btn {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 15px;
+  letter-spacing: 3px;
+  padding: 14px 28px;
+  border: none;
+  cursor: crosshair;
+  transition: all 0.15s;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+}
+
+.share-btn-x { background: var(--w); color: var(--k); }
+.share-btn-x:hover { background: #e0e0e0; }
+
+.share-btn-copy { background: var(--g3); color: var(--w); }
+.share-btn-copy:hover { background: var(--g4); }
+
+.share-btn-img { background: var(--o); color: var(--k); }
+.share-btn-img:hover { background: var(--o2); }
+
+/* SHARE CARD (hidden canvas target) */
+#share-card {
+  position: fixed;
+  left: -9999px;
+  top: 0;
+  width: 1080px;
+  height: 1080px;
+  background: #000;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 80px;
+}
+
+/* TOAST */
+.toast {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%) translateY(20px);
+  background: var(--o);
+  color: var(--k);
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 18px;
+  letter-spacing: 3px;
+  padding: 14px 32px;
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+  z-index: 999;
+}
+.toast.show { opacity: 1; transform: translateX(-50%) translateY(0); }
+
+/* FOOTER */
+footer {
+  padding: 32px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-top: 1px solid var(--g3);
+}
+
+.footer-brand {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 24px;
+  color: var(--o);
+  letter-spacing: 4px;
+}
+
+.footer-note {
+  font-size: 11px;
+  color: var(--dim);
+  font-family: 'Barlow Condensed', sans-serif;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-inner">
+    &nbsp;⏱ TU HORA VALE MÁS DE LO QUE CREES &nbsp;·&nbsp; FINANZERS &nbsp;·&nbsp; EL DINERO SE RECUPERA. EL TIEMPO, NO &nbsp;·&nbsp; CALCULA EL COSTE REAL DE TUS COMPRAS &nbsp;·&nbsp; LO QUE TU BANCO NO TE CUENTA &nbsp;·&nbsp; ⏱ TU HORA VALE MÁS DE LO QUE CREES &nbsp;·&nbsp; FINANZERS &nbsp;·&nbsp; EL DINERO SE RECUPERA. EL TIEMPO, NO &nbsp;·&nbsp; CALCULA EL COSTE REAL DE TUS COMPRAS &nbsp;·&nbsp; LO QUE TU BANCO NO TE CUENTA &nbsp;·&nbsp;
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-bg-text">TIEMPO</div>
+
+  <div class="hero-content">
+    <div class="brand-line">
+      <span class="brand-name">Finanzers</span>
+      <span class="brand-sep"></span>
+      <span class="brand-tool">Calculadora</span>
+    </div>
+
+    <h1>
+      <span class="line-stroke">¿Cuánto</span>
+      vale tu
+      <span class="line-orange">tiempo?</span>
+    </h1>
+
+    <p class="hero-copy">
+      Cada euro que gastas es <strong>tiempo de tu vida</strong>. No horas abstractas: horas reales de trabajo, después de pagar tus facturas. Esta herramienta te lo pone en negro sobre naranja.
+    </p>
+  </div>
+
+  <div class="form-wrap">
+    <div class="field-block">
+      <label>Salario neto / mes (€)</label>
+      <input type="number" id="f-salario" placeholder="2000" min="0">
+    </div>
+    <div class="field-block">
+      <label>Horas / semana</label>
+      <input type="number" id="f-horas" placeholder="40" min="1" max="80">
+    </div>
+    <div class="field-block">
+      <label>Gastos fijos / mes (€)</label>
+      <input type="number" id="f-gastos" placeholder="1200" min="0">
+    </div>
+    <div class="field-block">
+      <label>Vacaciones (días/año)</label>
+      <input type="number" id="f-vacaciones" placeholder="22" min="0" max="60">
+    </div>
+    <button class="cta-btn" onclick="calcular()">CALCULAR →</button>
+  </div>
+</section>
+
+<!-- RESULT -->
+<div id="result-section">
+
+  <!-- BIG NUMBER -->
+  <div class="big-reveal">
+    <div class="bg-number" id="bg-num">0</div>
+    <div class="big-reveal-label">Tu hora de vida libre vale</div>
+    <div class="big-number">
+      <span class="currency" id="res-hora-big">0.00</span><span style="color:var(--o)">€</span>
+      <span class="unit">por hora de trabajo real</span>
+    </div>
+  </div>
+
+  <!-- STATS -->
+  <div class="stats-row">
+    <div class="stat-cell">
+      <div class="stat-label">Hora bruta</div>
+      <div class="stat-value" id="res-bruta">—<span class="unit-small">€/h</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Dinero libre/mes</div>
+      <div class="stat-value" id="res-libre">—<span class="unit-small">€</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">Horas al año</div>
+      <div class="stat-value" id="res-horas-año">—<span class="unit-small">h</span></div>
+    </div>
+    <div class="stat-cell">
+      <div class="stat-label">% salario libre</div>
+      <div class="stat-value" id="res-ratio">—<span class="unit-small">%</span></div>
+    </div>
+  </div>
+
+  <!-- INSIGHT -->
+  <div class="insight-strip">
+    <div class="insight-icon">!</div>
+    <div class="insight-text" id="res-insight"></div>
+  </div>
+
+  <!-- PURCHASES -->
+  <div class="purchases-wrap">
+    <div class="purchases-header">
+      <span class="purchases-title">¿CUÁNTO TE CUESTA EN VIDA?</span>
+      <span class="purchases-sub">Horas reales de trabajo</span>
+    </div>
+    <div class="purchase-grid" id="purchase-grid"></div>
+  </div>
+
+  <!-- CUSTOM -->
+  <div class="custom-section">
+    <div class="custom-title">Calcula cualquier compra</div>
+    <div class="custom-row">
+      <div class="custom-field">
+        <label>Producto</label>
+        <input type="text" id="c-nombre" placeholder="IPHONE 16 PRO">
+      </div>
+      <div class="custom-field">
+        <label>Precio (€)</label>
+        <input type="number" id="c-precio" placeholder="1199">
+      </div>
+      <button class="custom-add-btn" onclick="addCustom()">+ AÑADIR</button>
+    </div>
+  </div>
+
+  <!-- SHARE -->
+  <div class="share-section">
+    <div class="share-left">
+      <h3>Comparte tu resultado</h3>
+      <p>¿Tu hora vale más o menos de lo que creías?<br>Compártelo y haz reflexionar a alguien.</p>
+    </div>
+    <div class="share-buttons">
+      <button class="share-btn share-btn-x" onclick="shareTwitter()">
+        𝕏 &nbsp;COMPARTIR EN X
+      </button>
+      <button class="share-btn share-btn-copy" onclick="copyText()">
+        ⎘ &nbsp;COPIAR TEXTO
+      </button>
+      <button class="share-btn share-btn-img" onclick="downloadImage()">
+        ↓ &nbsp;DESCARGAR IMAGEN
+      </button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">FINANZERS</div>
+    <div class="footer-note">finanzers.app · lo que tu banco no te cuenta</div>
+  </footer>
+
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast"></div>
+
+<script>
+let state = { horaReal: 0, salario: 0, libre: 0, ratio: 0 };
+
+const compras = [
+  { nombre: "Café diario × mes",     precio: 75 },
+  { nombre: "Netflix + Spotify",      precio: 28 },
+  { nombre: "Cena restaurante",       precio: 60 },
+  { nombre: "Zapatillas Nike",        precio: 120 },
+  { nombre: "Fin de semana rural",    precio: 350 },
+  { nombre: "iPhone 16 Pro",          precio: 1199 },
+  { nombre: "Vacaciones 1 semana",    precio: 1500 },
+  { nombre: "Coche nuevo (medio)",    precio: 22000 },
+  { nombre: "Cocina nueva",           precio: 6000 },
+  { nombre: "Ropa temporada",         precio: 400 },
+  { nombre: "Plan de pensiones banco",precio: 3000 },
+  { nombre: "Curso de gurú online",   precio: 1997 },
+];
+
+function hClass(h) {
+  if (h < 2)  return 'h-green';
+  if (h < 8)  return 'h-yellow';
+  if (h < 40) return 'h-orange';
+  return 'h-red';
+}
+
+function hColor(cls) {
+  return { 'h-green': '#39ff14', 'h-yellow': '#ffe600', 'h-orange': '#FF6600', 'h-red': '#ff1a1a' }[cls];
+}
+
+function formatH(h) {
+  if (h >= 160) return { val: (h/160).toFixed(1), unit: 'MESES' };
+  if (h >= 40)  return { val: (h/40).toFixed(1),  unit: 'SEMANAS' };
+  if (h >= 8)   return { val: (h/8).toFixed(1),   unit: 'DÍAS' };
+  return { val: h.toFixed(1), unit: 'HORAS' };
+}
+
+function calcular() {
+  const salario   = parseFloat(document.getElementById('f-salario').value)    || 0;
+  const hSemana   = parseFloat(document.getElementById('f-horas').value)      || 40;
+  const gastos    = parseFloat(document.getElementById('f-gastos').value)     || 0;
+  const vacas     = parseFloat(document.getElementById('f-vacaciones').value) || 22;
+
+  if (!salario) { showToast('INTRODUCE TU SALARIO'); return; }
+
+  const semanasAño  = 52 - vacas / 5;
+  const horasAño    = hSemana * semanasAño;
+  const libre       = Math.max(0, salario - gastos);
+  const horaBruta   = salario / (hSemana * 4.33);
+  const horaReal    = libre > 0 ? libre / (hSemana * 4.33) : 0;
+  const ratio       = salario > 0 ? (libre / salario * 100) : 0;
+
+  state = { horaReal, salario, libre, ratio };
+
+  // Fill UI
+  document.getElementById('res-hora-big').textContent = horaReal.toFixed(2);
+  document.getElementById('bg-num').textContent = horaReal.toFixed(0);
+  document.getElementById('res-bruta').innerHTML = `${horaBruta.toFixed(2)}<span class="unit-small">€/h</span>`;
+  document.getElementById('res-libre').innerHTML = `${libre.toFixed(0)}<span class="unit-small">€</span>`;
+  document.getElementById('res-horas-año').innerHTML = `${Math.round(horasAño).toLocaleString('es-ES')}<span class="unit-small">h</span>`;
+  document.getElementById('res-ratio').innerHTML = `${ratio.toFixed(0)}<span class="unit-small">%</span>`;
+
+  // Insight
+  let insight = '';
+  if (ratio < 15) {
+    insight = `Trabajas para pagar facturas. Con solo un <strong>${ratio.toFixed(0)}% de tu salario libre</strong>, cada compra "pequeña" te cuesta una proporción enorme de tu tiempo real. Antes de ganar más, plantéate reducir un 10% tus gastos fijos: ese movimiento dobla tu hora libre sin trabajar un minuto extra.`;
+  } else if (ratio < 35) {
+    insight = `Tu ratio de libertad es del <strong>${ratio.toFixed(0)}%</strong>. Hay margen. Si redujeras 200€/mes en gastos fijos, tu hora real subiría notablemente. La pregunta clave: ¿cuántos de esos gastos fijos generan felicidad real o son solo inercia?`;
+  } else {
+    insight = `Con un <strong>${ratio.toFixed(0)}% de dinero libre</strong> estás en posición sólida. Ahora la pregunta es si ese dinero trabaja para ti. Invertido en un ETF global a 20 años con un 7% anual, cada 1.000€ de hoy se convierten en más de 3.800€. ¿Cuántas horas de tu vida vale eso?`;
+  }
+  document.getElementById('res-insight').innerHTML = insight;
+
+  renderPurchases(compras);
+
+  const section = document.getElementById('result-section');
+  section.classList.add('show');
+  setTimeout(() => section.scrollIntoView({ behavior: 'smooth', block: 'start' }), 100);
+}
+
+function renderPurchases(list) {
+  const grid = document.getElementById('purchase-grid');
+  grid.innerHTML = '';
+  list.forEach(c => addCard(c.nombre, c.precio, grid));
+}
+
+function addCard(nombre, precio, container) {
+  if (!container) container = document.getElementById('purchase-grid');
+  const h = state.horaReal > 0 ? precio / state.horaReal : 0;
+  const cls = hClass(h);
+  const color = hColor(cls);
+  const { val, unit } = formatH(h);
+
+  const card = document.createElement('div');
+  card.className = 'purchase-card';
+  card.innerHTML = `
+    <div class="purchase-card-bar" style="background:${color}"></div>
+    <div class="purchase-card-name">${nombre}</div>
+    <div class="purchase-card-euros">${precio.toLocaleString('es-ES')} €</div>
+    <div class="purchase-card-hours ${cls}">${val}</div>
+    <div class="purchase-card-unit ${cls}">${unit} de tu vida</div>
+  `;
+  container.appendChild(card);
+}
+
+function addCustom() {
+  const nombre = document.getElementById('c-nombre').value.trim().toUpperCase();
+  const precio = parseFloat(document.getElementById('c-precio').value);
+  if (!nombre || isNaN(precio) || precio <= 0) { showToast('RELLENA NOMBRE Y PRECIO'); return; }
+  if (state.horaReal <= 0) { showToast('PRIMERO CALCULA TU HORA'); return; }
+
+  const grid = document.getElementById('purchase-grid');
+  addCard(nombre, precio, grid);
+  grid.firstChild.style.outline = '1px solid var(--o)';
+
+  document.getElementById('c-nombre').value = '';
+  document.getElementById('c-precio').value = '';
+  showToast('AÑADIDO ✓');
+}
+
+function buildShareText() {
+  const h = state.horaReal.toFixed(2);
+  const r = state.ratio.toFixed(0);
+  return `Mi hora de vida libre vale ${h}€.\nSolo tengo el ${r}% de mi salario libre después de gastos fijos.\n\nCalcula la tuya 👇\nfinanzers.app\n\n#Finanzers #FinanzasPersonales`;
+}
+
+function shareTwitter() {
+  const text = encodeURIComponent(buildShareText());
+  window.open(`https://twitter.com/intent/tweet?text=${text}`, '_blank');
+}
+
+function copyText() {
+  navigator.clipboard.writeText(buildShareText())
+    .then(() => showToast('COPIADO AL PORTAPAPELES ✓'))
+    .catch(() => showToast('ERROR AL COPIAR'));
+}
+
+function downloadImage() {
+  const canvas = document.createElement('canvas');
+  canvas.width = 1080;
+  canvas.height = 1080;
+  const ctx = canvas.getContext('2d');
+
+  // BG
+  ctx.fillStyle = '#000000';
+  ctx.fillRect(0, 0, 1080, 1080);
+
+  // Grid lines
+  ctx.strokeStyle = 'rgba(255,255,255,0.03)';
+  ctx.lineWidth = 1;
+  for (let i = 0; i < 1080; i += 60) {
+    ctx.beginPath(); ctx.moveTo(i, 0); ctx.lineTo(i, 1080); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(0, i); ctx.lineTo(1080, i); ctx.stroke();
+  }
+
+  // Orange accent bar
+  ctx.fillStyle = '#FF6600';
+  ctx.fillRect(0, 0, 8, 1080);
+
+  // Brand
+  ctx.fillStyle = '#FF6600';
+  ctx.font = 'bold 28px sans-serif';
+  ctx.letterSpacing = '6px';
+  ctx.fillText('FINANZERS', 60, 80);
+
+  // Big label
+  ctx.fillStyle = '#555555';
+  ctx.font = '18px sans-serif';
+  ctx.fillText('MI HORA DE VIDA LIBRE VALE', 60, 180);
+
+  // BIG NUMBER
+  ctx.fillStyle = '#FFFFFF';
+  ctx.font = `bold ${state.horaReal >= 10 ? '180' : '200'}px sans-serif`;
+  ctx.fillText(`${state.horaReal.toFixed(2)}€`, 60, 400);
+
+  // Unit
+  ctx.fillStyle = '#555555';
+  ctx.font = '22px sans-serif';
+  ctx.fillText('POR HORA DE TRABAJO REAL', 60, 460);
+
+  // Divider
+  ctx.strokeStyle = '#1e1e1e';
+  ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.moveTo(60, 500); ctx.lineTo(1020, 500); ctx.stroke();
+
+  // Stats
+  const stats = [
+    { label: 'DINERO LIBRE/MES', val: `${state.libre.toFixed(0)}€` },
+    { label: '% SALARIO LIBRE',  val: `${state.ratio.toFixed(0)}%` },
+  ];
+  stats.forEach((s, i) => {
+    const x = 60 + i * 480;
+    ctx.fillStyle = '#444444';
+    ctx.font = '16px sans-serif';
+    ctx.fillText(s.label, x, 570);
+    ctx.fillStyle = '#FFFFFF';
+    ctx.font = 'bold 60px sans-serif';
+    ctx.fillText(s.val, x, 650);
+  });
+
+  // Footer
+  ctx.fillStyle = '#FF6600';
+  ctx.fillRect(0, 980, 1080, 4);
+  ctx.fillStyle = '#333333';
+  ctx.font = '18px sans-serif';
+  ctx.fillText('Calcula la tuya en finanzers.app', 60, 1050);
+
+  // Download
+  const link = document.createElement('a');
+  link.download = 'mi-hora-finanzers.png';
+  link.href = canvas.toDataURL('image/png');
+  link.click();
+  showToast('IMAGEN DESCARGADA ✓');
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+document.addEventListener('keydown', e => {
+  if (e.key === 'Enter') calcular();
+});
+</script>
+
+</body>
+</html>
